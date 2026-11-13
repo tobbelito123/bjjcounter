@@ -63,7 +63,7 @@ This keeps the backlog long-running without ever needing a human to refill it.
    Angle: the concept of flowing from one attack to the next when the first is defended,
    rather than resetting, with a couple of concrete common chains as examples.
 
-9. slug: `gi-vs-nogi-differences` — status: pending
+9. slug: `gi-vs-nogi-differences` — status: published: 2026-11-13
    Working title: "Gi vs No-Gi: What Actually Changes"
    Type: Guide
    Angle: practical differences in grips, pace, and common submissions between the two, for
@@ -129,3 +129,4 @@ This keeps the backlog long-running without ever needing a human to refill it.
 - `dealing-with-bjj-plateaus` (Guide)
 - `bjj-mat-etiquette-for-beginners` (Guide)
 - `submission-chains-and-combos` (Guide)
+- `gi-vs-nogi-differences` (Guide)
