@@ -69,7 +69,7 @@ This keeps the backlog long-running without ever needing a human to refill it.
    Angle: practical differences in grips, pace, and common submissions between the two, for
    someone deciding which class to try first.
 
-10. slug: `preventing-common-bjj-injuries` — status: pending
+10. slug: `preventing-common-bjj-injuries` — status: published: 2026-11-20
     Working title: "Preventing the Injuries That Take Beginners Off the Mat"
     Type: Guide
     Angle: general, common-sense injury prevention (tapping early, ear care, neck safety,
@@ -130,3 +130,4 @@ This keeps the backlog long-running without ever needing a human to refill it.
 - `bjj-mat-etiquette-for-beginners` (Guide)
 - `submission-chains-and-combos` (Guide)
 - `gi-vs-nogi-differences` (Guide)
+- `preventing-common-bjj-injuries` (Guide)
