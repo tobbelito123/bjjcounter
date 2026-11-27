@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>BJJ Submissions Counter vs a Paper Notebook</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <meta name="description" content="BJJ Submissions Counter vs a paper notebook: an honest look at the simplest possible way to track your submissions against a free app built just for that." />
+  <link rel="canonical" href="https://www.bjjcounter.com/bjj-counter-vs-notebook-tracking.html" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+  <meta property="og:title" content="BJJ Submissions Counter vs a Paper Notebook" />
+  <meta property="og:description" content="An honest comparison of a free submission tally app against the simplest alternative there is: a notebook and a pen." />
+  <meta property="og:url" content="https://www.bjjcounter.com/bjj-counter-vs-notebook-tracking.html" />
+  <meta property="og:image" content="https://www.bjjcounter.com/icons/icon-192.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      -webkit-font-smoothing: antialiased;
+      color: var(--fg);
+      background: var(--bg);
+      -webkit-tap-highlight-color: transparent;
+    }
+    :root{
+      --bg:#0b1020; --card:#121830; --card-2:#0f1428; --fg:#eaf1ff; --muted:#b7c4e1;
+      --primary:#0ea5e9; --primary-2:#22d3ee; --ring:rgba(34,211,238,.35); --shadow:0 10px 30px rgba(2,6,23,.4);
+      --ok:#10b981;
+    }
+    @media (prefers-color-scheme: light){
+      :root{ --bg:#f6f8ff; --card:#ffffff; --card-2:#f2f5ff; --fg:#0b1020; --muted:#475569; --shadow:0 8px 24px rgba(2,6,23,.08); }
+    }
+    .wrap{
+      max-width: 760px; margin: 0 auto; min-height: 100%;
+      display: grid; grid-template-rows: auto 1fr auto;
+      padding: 16px clamp(12px,4vw,20px) calc(16px + env(safe-area-inset-bottom)); gap: 14px;
+    }
+    header{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:10px 12px; background:linear-gradient(180deg, rgba(34,211,238,.06), transparent);
+      border-radius:16px;
+    }
+    .title{ font-weight:800; letter-spacing:.3px; font-size:20px; display:flex; align-items:center; gap:10px; }
+    .title .dot{ width:10px; height:10px; border-radius:50%;
+      background: radial-gradient(40% 40% at 30% 30%, var(--primary-2), var(--primary));
+      box-shadow:0 0 18px var(--ring);
+    }
+    .actions { display:flex; gap:8px; align-items:center; }
+    .ghost { background:transparent; border:1px solid rgba(148,163,184,.25); color:var(--muted);
+      padding:8px 10px; border-radius:10px; font-size:13px; text-decoration:none;
+    }
+    main{ display:grid; gap:12px; }
+    .card{
+      background:var(--card); border-radius:16px; padding:16px; box-shadow:var(--shadow);
+      border:1px solid rgba(148,163,184,.12);
+    }
+    h1{ font-size:22px; margin:0 0 6px; }
+    h2{ font-size:16px; margin:10px 0 6px; }
+    p{ margin:8px 0; line-height:1.5; color:var(--fg); }
+    .muted{ color:var(--muted); }
+    .tagline{ color:var(--muted); font-size:13px; }
+    footer{ color:var(--muted); font-size:12px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    a{ color:var(--primary-2); text-decoration:underline; }
+    .cta{
+      display:block; text-align:center; margin-top:6px; padding:12px 14px; border-radius:12px;
+      background: linear-gradient(180deg, rgba(34,211,238,0.12), rgba(14,165,233,0.18));
+      box-shadow: inset 0 0 0 1px rgba(14,165,233,0.35); color:var(--fg); font-weight:800; text-decoration:none;
+    }
+    .tbl-wrap{ overflow-x:auto; }
+    table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+    th, td{ text-align:left; padding:10px 8px; border-bottom:1px solid rgba(148,163,184,.14); vertical-align:top; }
+    th{ color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.4px; }
+    td.yes{ color:var(--ok); font-weight:700; }
+    .fine{ font-size:11.5px; color:var(--muted); margin-top:10px; }
+    .vs-hero{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+    .vs-card{ flex:1; background:var(--card-2); border:1px solid rgba(148,163,184,0.16); border-radius:14px; padding:16px 10px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:4px; }
+    .vs-card svg{ width:26px; height:26px; color:var(--primary-2); margin-bottom:4px; }
+    .vs-card strong{ font-size:12.5px; }
+    .vs-card span{ font-size:11px; }
+    .vs-divider{ font-weight:800; font-size:12px; color:var(--muted); flex-shrink:0; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Article",
+    "headline":"BJJ Submissions Counter vs a Paper Notebook",
+    "about":"Comparison between BJJ Submissions Counter, a free submission tracking app, and keeping a handwritten training notebook",
+    "datePublished":"2026-11-27",
+    "dateModified":"2026-11-27",
+    "publisher":{"@type":"Organization","name":"BJJ Submissions Counter","url":"https://www.bjjcounter.com/"}
+  }
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.bjjcounter.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "BJJ Submissions Counter vs a Paper Notebook",
+      "item": "https://www.bjjcounter.com/bjj-counter-vs-notebook-tracking.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title"><span class="dot"></span> BJJ Submissions Counter</div>
+      <div class="actions">
+        <a class="ghost" href="/">← Back to app</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <div class="vs-hero">
+          <div class="vs-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <strong>BJJ Submissions Counter</strong>
+            <span class="muted">2 taps · free · no account</span>
+          </div>
+          <div class="vs-divider">VS</div>
+          <div class="vs-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <strong>Paper Notebook</strong>
+            <span class="muted">A pen and whatever's in your bag</span>
+          </div>
+        </div>
+        <h1>BJJ Submissions Counter vs a Paper Notebook</h1>
+        <p class="tagline">A notebook is the oldest training log there is, and plenty of people swear by one. Here's where it actually holds up against an app built for one job, and where it doesn't.</p>
+
+        <p>A notebook costs nothing you don't already own, works with zero setup, and lets you write anything at all: a submission, a sweep, a stray thought about why your base collapsed in half guard. There's no screen between you and what just happened, and nothing to charge. For a lot of people that freeform quality is the whole appeal, and it's a real one.</p>
+
+        <p>BJJ Submissions Counter trades that freedom for speed and structure. It only tracks one thing, submissions landed and the belt you landed them on, but it does that one thing in about two taps, and it does the adding up for you. No flipping back through pages to count how many armbars you've landed on blue belts this month. No handwriting to decipher later, which matters more than it sounds like when you're writing one-handed with tape still on your fingers.</p>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>&nbsp;</th><th>BJJ Submissions Counter</th><th>Paper Notebook</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Core focus</td><td>Submission tally by opponent belt</td><td>Whatever you choose to write</td></tr>
+              <tr><td>Setup</td><td class="yes">None, just open the page</td><td class="yes">None, just grab a pen</td></tr>
+              <tr><td>Cost</td><td class="yes">Free</td><td>Price of a notebook, usually already owned</td></tr>
+              <tr><td>Totals and streaks</td><td class="yes">Calculated automatically</td><td>You count by hand, or you don't</td></tr>
+              <tr><td>Time to log an entry</td><td class="yes">~2 taps</td><td>Slower, especially right after a round</td></tr>
+              <tr><td>Freeform notes</td><td>No, numbers only</td><td class="yes">Yes, anything you want</td></tr>
+              <tr><td>Survives a sweaty gym bag</td><td class="yes">Yes, it's just data on your phone</td><td>Pages get damp, bent, or lost</td></tr>
+              <tr><td>Best for</td><td>Fast, automatic tallying with no extra effort</td><td>People who already journal and want more than numbers</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">There's no official spec for "a notebook," obviously. This is a general comparison against how most people actually use one for training logs, not any specific product.</p>
+      </section>
+
+      <section class="card">
+        <h2>Why the app wins on the thing it actually does</h2>
+        <p class="muted">A notebook is only as useful as the habit of opening it, and that habit tends to die the moment your hands are taped up or the next round is already starting. The appeal of a two-tap log is that it survives those moments a written entry usually doesn't. <a href="/tracking-progress-in-bjj.html">Keeping any kind of training log helps you see progress you'd otherwise miss</a>, and the format that actually gets used beats the one that technically holds more detail but gets skipped after week two.</p>
+        <p class="muted">None of that makes a notebook pointless. If you already keep one for class notes or technique cues, there's nothing wrong with running both side by side, numbers in the app, everything else on paper.</p>
+        <a class="cta" href="/">Open BJJ Submissions Counter →</a>
+      </section>
+
+      <section class="card">
+        <h2>More guides</h2>
+        <ul style="margin:8px 0 0 18px; line-height:1.9;">
+          <li><a href="/bjj-counter-vs-bjjbuddy.html">BJJ Submissions Counter vs BJJBuddy</a></li>
+          <li><a href="/bjj-counter-vs-mattime.html">BJJ Submissions Counter vs MatTime</a></li>
+          <li><a href="/bjj-counter-vs-bjj-notes.html">BJJ Submissions Counter vs BJJ Notes</a></li>
+          <li><a href="/tracking-progress-in-bjj.html">Why Tracking Your BJJ Progress Actually Works</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <span>© BJJ Submissions Counter · Last updated 2026-11-27</span>
+      <a href="/">Open the app</a>
+    </footer>
+  </div>
+</body>
+</html>

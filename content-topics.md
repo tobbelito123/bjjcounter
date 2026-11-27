@@ -76,7 +76,7 @@ This keeps the backlog long-running without ever needing a human to refill it.
     warming up) — general wellness framing, not medical advice, no specific claims requiring
     a citation.
 
-11. slug: `bjj-counter-vs-notebook-tracking` — status: pending
+11. slug: `bjj-counter-vs-notebook-tracking` — status: published: 2026-11-27
     Working title: "BJJ Submissions Counter vs a Paper Notebook"
     Type: Comparison
     Angle: match the tone/format of the existing vs-MatTime/vs-BJJBuddy pages — the honest
@@ -131,3 +131,4 @@ This keeps the backlog long-running without ever needing a human to refill it.
 - `submission-chains-and-combos` (Guide)
 - `gi-vs-nogi-differences` (Guide)
 - `preventing-common-bjj-injuries` (Guide)
+- `bjj-counter-vs-notebook-tracking` (Comparison)

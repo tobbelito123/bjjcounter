@@ -28,6 +28,7 @@
 - [BJJ Submissions Counter vs MatTime](https://www.bjjcounter.com/bjj-counter-vs-mattime.html): How a free, no-account submission tally app differs from a full BJJ training-log app.
 - [BJJ Submissions Counter vs BJJ Notes](https://www.bjjcounter.com/bjj-counter-vs-bjj-notes.html): How a free, no-account submission tally app differs from a written training-journal app.
 - [BJJ Submissions Counter vs BJJBuddy](https://www.bjjcounter.com/bjj-counter-vs-bjjbuddy.html): How a free, no-account submission tally app differs from a paid, subscription-based BJJ training journal.
+- [BJJ Submissions Counter vs a Paper Notebook](https://www.bjjcounter.com/bjj-counter-vs-notebook-tracking.html): How a free, two-tap submission tally app compares to the simplest possible alternative, a notebook and a pen.
 
 ## Articles
 
