@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>BJJ Submissions Counter vs a Spreadsheet</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <meta name="description" content="BJJ Submissions Counter vs a spreadsheet: a plain look at whether a DIY spreadsheet or a free two-tap app is the better way to log your submissions." />
+  <link rel="canonical" href="https://www.bjjcounter.com/bjj-counter-vs-spreadsheet-tracking.html" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+  <meta property="og:title" content="BJJ Submissions Counter vs a Spreadsheet" />
+  <meta property="og:description" content="A plain comparison of a free, two-tap submission tracker against building your own tracking spreadsheet." />
+  <meta property="og:url" content="https://www.bjjcounter.com/bjj-counter-vs-spreadsheet-tracking.html" />
+  <meta property="og:image" content="https://www.bjjcounter.com/icons/icon-192.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      -webkit-font-smoothing: antialiased;
+      color: var(--fg);
+      background: var(--bg);
+      -webkit-tap-highlight-color: transparent;
+    }
+    :root{
+      --bg:#0b1020; --card:#121830; --card-2:#0f1428; --fg:#eaf1ff; --muted:#b7c4e1;
+      --primary:#0ea5e9; --primary-2:#22d3ee; --ring:rgba(34,211,238,.35); --shadow:0 10px 30px rgba(2,6,23,.4);
+      --ok:#10b981;
+    }
+    @media (prefers-color-scheme: light){
+      :root{ --bg:#f6f8ff; --card:#ffffff; --card-2:#f2f5ff; --fg:#0b1020; --muted:#475569; --shadow:0 8px 24px rgba(2,6,23,.08); }
+    }
+    .wrap{
+      max-width: 760px; margin: 0 auto; min-height: 100%;
+      display: grid; grid-template-rows: auto 1fr auto;
+      padding: 16px clamp(12px,4vw,20px) calc(16px + env(safe-area-inset-bottom)); gap: 14px;
+    }
+    header{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:10px 12px; background:linear-gradient(180deg, rgba(34,211,238,.06), transparent);
+      border-radius:16px;
+    }
+    .title{ font-weight:800; letter-spacing:.3px; font-size:20px; display:flex; align-items:center; gap:10px; }
+    .title .dot{ width:10px; height:10px; border-radius:50%;
+      background: radial-gradient(40% 40% at 30% 30%, var(--primary-2), var(--primary));
+      box-shadow:0 0 18px var(--ring);
+    }
+    .actions { display:flex; gap:8px; align-items:center; }
+    .ghost { background:transparent; border:1px solid rgba(148,163,184,.25); color:var(--muted);
+      padding:8px 10px; border-radius:10px; font-size:13px; text-decoration:none;
+    }
+    main{ display:grid; gap:12px; }
+    .card{
+      background:var(--card); border-radius:16px; padding:16px; box-shadow:var(--shadow);
+      border:1px solid rgba(148,163,184,.12);
+    }
+    h1{ font-size:22px; margin:0 0 6px; }
+    h2{ font-size:16px; margin:10px 0 6px; }
+    p{ margin:8px 0; line-height:1.5; color:var(--fg); }
+    .muted{ color:var(--muted); }
+    .tagline{ color:var(--muted); font-size:13px; }
+    footer{ color:var(--muted); font-size:12px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    a{ color:var(--primary-2); text-decoration:underline; }
+    .cta{
+      display:block; text-align:center; margin-top:6px; padding:12px 14px; border-radius:12px;
+      background: linear-gradient(180deg, rgba(34,211,238,0.12), rgba(14,165,233,0.18));
+      box-shadow: inset 0 0 0 1px rgba(14,165,233,0.35); color:var(--fg); font-weight:800; text-decoration:none;
+    }
+    .tbl-wrap{ overflow-x:auto; }
+    table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+    th, td{ text-align:left; padding:10px 8px; border-bottom:1px solid rgba(148,163,184,.14); vertical-align:top; }
+    th{ color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.4px; }
+    td.yes{ color:var(--ok); font-weight:700; }
+    .fine{ font-size:11.5px; color:var(--muted); margin-top:10px; }
+    .vs-hero{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+    .vs-card{ flex:1; background:var(--card-2); border:1px solid rgba(148,163,184,0.16); border-radius:14px; padding:16px 10px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:4px; }
+    .vs-card svg{ width:26px; height:26px; color:var(--primary-2); margin-bottom:4px; }
+    .vs-card strong{ font-size:12.5px; }
+    .vs-card span{ font-size:11px; }
+    .vs-divider{ font-weight:800; font-size:12px; color:var(--muted); flex-shrink:0; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Article",
+    "headline":"BJJ Submissions Counter vs a Spreadsheet",
+    "about":"Comparison between BJJ Submissions Counter, a free submission tracking app, and tracking Brazilian Jiu-Jitsu submissions in a DIY spreadsheet",
+    "datePublished":"2026-12-04",
+    "dateModified":"2026-12-04",
+    "publisher":{"@type":"Organization","name":"BJJ Submissions Counter","url":"https://www.bjjcounter.com/"}
+  }
+  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.bjjcounter.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "BJJ Submissions Counter vs a Spreadsheet",
+      "item": "https://www.bjjcounter.com/bjj-counter-vs-spreadsheet-tracking.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title"><span class="dot"></span> BJJ Submissions Counter</div>
+      <div class="actions">
+        <a class="ghost" href="/">← Back to app</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <div class="vs-hero">
+          <div class="vs-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <strong>BJJ Submissions Counter</strong>
+            <span class="muted">2 taps · free · no account</span>
+          </div>
+          <div class="vs-divider">VS</div>
+          <div class="vs-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/></svg>
+            <strong>Spreadsheet</strong>
+            <span class="muted">Whatever columns you build</span>
+          </div>
+        </div>
+        <h1>BJJ Submissions Counter vs a Spreadsheet</h1>
+        <p class="tagline">A spreadsheet can track anything you decide to put in it, if you're willing to build it first. Here's where that effort pays off and where it doesn't.</p>
+
+        <p>A spreadsheet is the DIY option most people reach for once a notebook starts to feel too messy to actually use. You can add a column for every belt, a column for gi versus no-gi, a running chart, whatever structure you want. It's free if you already have Sheets or Excel, it syncs across devices, and nobody is telling you what you're allowed to track.</p>
+
+        <p>The catch is that none of that exists until you build it. You have to design the columns, write the formulas for totals and streaks, and remember to actually open the file after rolling, usually on a phone screen where tapping the right tiny cell is its own small chore. BJJ Submissions Counter skips the design step entirely. Open it, tap the move, tap the belt, and the totals and streak update themselves. It only does one job, but that job needs zero setup.</p>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>&nbsp;</th><th>BJJ Submissions Counter</th><th>Spreadsheet</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Core focus</td><td>Submission tally by opponent belt</td><td>Whatever columns you decide to build</td></tr>
+              <tr><td>Setup</td><td class="yes">None, just open the page</td><td>Build the sheet and formulas yourself first</td></tr>
+              <tr><td>Cost</td><td class="yes">Free, no tiers</td><td>Free if you already have Sheets or Excel</td></tr>
+              <tr><td>Customization</td><td>Fixed to submissions and belts</td><td class="yes">Unlimited, add any column you want</td></tr>
+              <tr><td>Logging on your phone mid-session</td><td class="yes">~2 taps</td><td>Typing into small cells, slower and easier to mistype</td></tr>
+              <tr><td>Totals and streaks</td><td class="yes">Calculated automatically</td><td>You write the formula, or you count by hand</td></tr>
+              <tr><td>Works offline</td><td class="yes">Yes</td><td>Depends on the app and whether you set that up</td></tr>
+              <tr><td>Best for</td><td>Fast logging with zero setup</td><td>People who already think in spreadsheets and want full control over the data</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">There's no single standard for "a spreadsheet" either. This compares BJJ Submissions Counter to how most people actually build and use one for a training log, not any specific template.</p>
+      </section>
+
+      <section class="card">
+        <h2>Why the app wins on speed, not features</h2>
+        <p class="muted">A spreadsheet will beat the app on flexibility every time, there's no competing with a tool that can track literally anything. What it loses on is the moment that actually matters: right after you tap someone out, hands still taped, next round already lining up. That's a bad time to be hunting for the right row in a grid. A fixed, two-tap log wins there simply because there's nothing to design and nothing to get wrong.</p>
+        <p class="muted">A notebook is the other common DIY route, and it trades the spreadsheet's structure for even less friction. <a href="/bjj-counter-vs-notebook-tracking.html">It's worth seeing where a plain paper log holds up against an app and where it falls short</a> before deciding which fits how you actually train.</p>
+        <a class="cta" href="/">Open BJJ Submissions Counter →</a>
+      </section>
+
+      <section class="card">
+        <h2>More guides</h2>
+        <ul style="margin:8px 0 0 18px; line-height:1.9;">
+          <li><a href="/bjj-counter-vs-notebook-tracking.html">BJJ Submissions Counter vs a Paper Notebook</a></li>
+          <li><a href="/bjj-counter-vs-bjjbuddy.html">BJJ Submissions Counter vs BJJBuddy</a></li>
+          <li><a href="/tracking-progress-in-bjj.html">Why Tracking Your BJJ Progress Actually Works</a></li>
+          <li><a href="/bjj-glossary.html">BJJ Glossary: Terms &amp; Lingo Explained</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <span>© BJJ Submissions Counter · Last updated 2026-12-04</span>
+      <a href="/">Open the app</a>
+    </footer>
+  </div>
+</body>
+</html>

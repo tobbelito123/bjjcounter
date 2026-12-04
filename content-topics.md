@@ -82,7 +82,7 @@ This keeps the backlog long-running without ever needing a human to refill it.
     Angle: match the tone/format of the existing vs-MatTime/vs-BJJBuddy pages — the honest
     tradeoffs of the simplest possible alternative (a notebook) versus the app.
 
-12. slug: `bjj-counter-vs-spreadsheet-tracking` — status: pending
+12. slug: `bjj-counter-vs-spreadsheet-tracking` — status: published: 2026-12-04
     Working title: "BJJ Submissions Counter vs a Spreadsheet"
     Type: Comparison
     Angle: same format, comparing against the other extremely common DIY tracking method.
@@ -113,6 +113,54 @@ This keeps the backlog long-running without ever needing a human to refill it.
     class red/green flags, class size, instructor attention, culture) — general, not naming
     or ranking real gyms/chains.
 
+17. slug: `escaping-bad-positions` — status: pending
+    Working title: "Getting Out of Bad Positions Without Panicking"
+    Type: Guide
+    Angle: general framing for beginners stuck under mount or side control, calm-breathing and
+    frame-building basics, reducing the instinct to panic-buck or muscle out immediately.
+
+18. slug: `how-to-warm-up-before-bjj-class` — status: pending
+    Working title: "A Simple BJJ Warm-Up That Actually Helps"
+    Type: Guide
+    Angle: general joint-prep and light movement warm-up advice for rolling, framed as
+    wellness/habit guidance rather than medical advice, no specific exercise prescriptions
+    claiming universal benefit.
+
+19. slug: `bjj-counter-vs-google-sheets-template` — status: pending
+    Working title: "BJJ Submissions Counter vs a Google Sheets Template"
+    Type: Comparison
+    Angle: narrower variant of the general spreadsheet comparison, focused specifically on
+    downloadable/shared Sheets templates people pass around in BJJ Facebook groups, versus
+    just opening the app.
+
+20. slug: `why-rolling-with-higher-belts-helps` — status: pending
+    Working title: "Why Rolling With Higher Belts Helps More Than It Feels Like"
+    Type: Article
+    Angle: general motivational/psychology angle on how getting dominated by better training
+    partners is actually useful information, not a loss, reframing the "I never win" feeling
+    many lower belts have.
+
+21. slug: `how-to-tap-out-properly` — status: pending
+    Working title: "How to Tap Out the Right Way (and Why Hesitating Is Dangerous)"
+    Type: Guide
+    Angle: general safety-first guidance on recognizing submission danger early and tapping
+    without ego, common ways people hesitate or tap too late, framed as general safety
+    practice, not medical advice.
+
+22. slug: `bjj-for-older-beginners` — status: pending
+    Working title: "Starting BJJ as an Older Beginner: What Actually Changes"
+    Type: Guide
+    Angle: honest, general framing of what's realistically different for adult beginners
+    starting later (recovery time, ego management, pace of progress) without specific medical
+    claims or age-based guarantees.
+
+23. slug: `building-a-bjj-game-plan` — status: pending
+    Working title: "How to Build a Simple BJJ Game Plan as a Beginner"
+    Type: Guide
+    Angle: practical framing for picking 2-3 go-to positions/techniques to build around
+    instead of trying to learn everything at once, ties naturally to the app's per-technique
+    tracking as a way to see which parts of the game plan are actually working.
+
 ## Already published (do not duplicate)
 - `bjj-glossary` (Guide)
 - `bjj-rules-study-guide` (Guide)
@@ -132,3 +180,4 @@ This keeps the backlog long-running without ever needing a human to refill it.
 - `gi-vs-nogi-differences` (Guide)
 - `preventing-common-bjj-injuries` (Guide)
 - `bjj-counter-vs-notebook-tracking` (Comparison)
+- `bjj-counter-vs-spreadsheet-tracking` (Comparison)
