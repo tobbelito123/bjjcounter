@@ -87,7 +87,7 @@ This keeps the backlog long-running without ever needing a human to refill it.
     Type: Comparison
     Angle: same format, comparing against the other extremely common DIY tracking method.
 
-13. slug: `why-small-wins-matter-in-bjj` — status: pending
+13. slug: `why-small-wins-matter-in-bjj` — status: published: 2026-12-11
     Working title: "Why Tracking Small Wins Matters More Than You Think"
     Type: Article
     Angle: motivation/psychology angle, general concept (not tied to a specific real person or
@@ -181,3 +181,4 @@ This keeps the backlog long-running without ever needing a human to refill it.
 - `preventing-common-bjj-injuries` (Guide)
 - `bjj-counter-vs-notebook-tracking` (Comparison)
 - `bjj-counter-vs-spreadsheet-tracking` (Comparison)
+- `why-small-wins-matter-in-bjj` (Article)
